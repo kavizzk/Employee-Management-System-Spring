@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Employee Profile</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#0f4c81,#1d8cf8,#ffffff,#d90429);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+    padding:40px;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:750px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px);
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+h2{
+    text-align:center;
+    color:#0f4c81;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+th{
+    width:35%;
+    padding:16px;
+    text-align:left;
+    color:white;
+    background:linear-gradient(90deg,#0f4c81,#d90429);
+}
+
+td{
+    padding:16px;
+    background:#f8fbff;
+    color:#0f4c81;
+    font-weight:500;
+}
+
+tr:nth-child(even) td{
+    background:#eef5ff;
+}
+
+tr:hover td{
+    background:#ddeeff;
+    transition:.3s;
+}
+
+.actions{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.actions a{
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(90deg,#0f4c81,#d90429);
+    padding:12px 22px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+    box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+
+.actions a:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(0,0,0,.3);
+}
+
+@media(max-width:768px){
+
+    .container{
+        width:100%;
+        padding:25px;
+    }
+
+    h2{
+        font-size:28px;
+    }
+
+    th,
+    td{
+        padding:12px;
+        font-size:14px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+    .actions a{
+        width:100%;
+        text-align:center;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>👤 Employee Profile</h2>
+
+<table>
+
+<tr>
+<th>Id</th>
+<td th:text="${employee.id}"></td>
+</tr>
+
+<tr>
+<th>Name</th>
+<td th:text="${employee.name}"></td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td th:text="${employee.email}"></td>
+</tr>
+
+<tr>
+<th>Phone</th>
+<td th:text="${employee.phone}"></td>
+</tr>
+
+<tr>
+<th>Department</th>
+<td th:text="${employee.department}"></td>
+</tr>
+
+<tr>
+<th>Designation</th>
+<td th:text="${employee.designation}"></td>
+</tr>
+
+<tr>
+<th>Joining Date</th>
+<td th:text="${employee.joiningDate}"></td>
+</tr>
+
+<tr>
+<th>Salary</th>
+<td th:text="${employee.salary}"></td>
+</tr>
+
+</table>
+
+<div class="actions">
+
+<a th:href="@{/leaveForm/{id}(id=${employee.id})}">
+📝 Apply Leave
+</a>
+
+<a th:href="@{/leaveHistory/{id}(id=${employee.id})}">
+📄 Leave History
+</a>
+
+<a th:href="@{/assetForm/{id}(id=${employee.id})}">
+💻 Request Asset
+</a>
+
+<a th:href="@{/assetHistory/{id}(id=${employee.id})}">
+📦 Asset History
+</a>
+
+<a th:href="@{/employees}">
+⬅ Back
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

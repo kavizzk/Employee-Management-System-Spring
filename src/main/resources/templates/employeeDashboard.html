@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Employee Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f4c81,#ffffff,#d90429);
+    background-size:300% 300%;
+    animation:gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.dashboard{
+    width:420px;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h2{
+    color:#0f4c81;
+    font-size:32px;
+    margin-bottom:35px;
+}
+
+a{
+    display:block;
+    width:100%;
+    text-decoration:none;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    padding:15px;
+    margin:15px 0;
+    border-radius:12px;
+    background:linear-gradient(90deg,#0f4c81,#d90429);
+    transition:.35s;
+    box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+
+a:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 12px 25px rgba(0,0,0,.3);
+}
+
+a:first-of-type::before{
+    content:"👤 ";
+}
+
+a:last-of-type::before{
+    content:"📋 ";
+}
+
+@media(max-width:500px){
+
+    .dashboard{
+        width:90%;
+        padding:30px;
+    }
+
+    h2{
+        font-size:28px;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h2>👨‍💼 Employee Dashboard</h2>
+
+<a th:href="@{/addEmployee}">
+Register Employee
+</a>
+
+<a th:href="@{/employees}">
+View Employees
+</a>
+
+</div>
+
+</body>
+</html>

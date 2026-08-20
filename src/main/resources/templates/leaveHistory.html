@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Leave History</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(-45deg,#0f4c81,#1d8cf8,#ffffff,#d90429);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:95%;
+    max-width:1100px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px);
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0f4c81,#d90429);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+h2{
+    margin-top:18px;
+    color:#0f4c81;
+    font-size:32px;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+th{
+    background:linear-gradient(90deg,#0f4c81,#d90429);
+    color:white;
+    padding:16px;
+    font-size:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    color:#0f4c81;
+    font-weight:500;
+    background:#f8fbff;
+}
+
+tr:nth-child(even) td{
+    background:#eef5ff;
+}
+
+tr:hover td{
+    background:#ddeeff;
+    transition:.3s;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:30px;
+    text-decoration:none;
+    background:linear-gradient(90deg,#0f4c81,#d90429);
+    color:white;
+    padding:14px 28px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+    box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+
+.back-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(0,0,0,.3);
+}
+
+@media(max-width:768px){
+
+    .container{
+        padding:20px;
+    }
+
+    h2{
+        font-size:26px;
+    }
+
+    th,
+    td{
+        padding:12px;
+        font-size:14px;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="icon">
+📅
+</div>
+
+<h2>Leave History</h2>
+
+</div>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Id</th>
+<th>From Date</th>
+<th>To Date</th>
+<th>Total Days</th>
+<th>Reason</th>
+<th>Status</th>
+</tr>
+
+<tr th:each="leave:${leaves}">
+<td th:text="${leave.id}"></td>
+<td th:text="${leave.fromDate}"></td>
+<td th:text="${leave.toDate}"></td>
+<td th:text="${leave.totalDays}"></td>
+<td th:text="${leave.reason}"></td>
+<td th:text="${leave.status}"></td>
+</tr>
+
+</table>
+
+</div>
+
+<a class="back-btn" th:href="@{/employees}">
+⬅ Back
+</a>
+
+</div>
+
+</body>
+</html>

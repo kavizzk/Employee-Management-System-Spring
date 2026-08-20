@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apply Leave</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#0f4c81,#1d8cf8,#ffffff,#d90429);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+    padding:40px;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.leave-card{
+    width:480px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px);
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    transition:.4s;
+}
+
+.leave-card:hover{
+    transform:translateY(-5px);
+}
+
+.icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0f4c81,#d90429);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:40px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    color:#0f4c81;
+    margin:20px 0 30px;
+    font-size:30px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:#0f4c81;
+    font-weight:600;
+}
+
+input[type=date],
+textarea{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+    transition:.3s;
+    margin-bottom:10px;
+}
+
+textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+input[type=date]:focus,
+textarea:focus{
+    border-color:#0f4c81;
+    box-shadow:0 0 12px rgba(15,76,129,.25);
+}
+
+span{
+    display:block;
+    color:#d90429 !important;
+    font-size:13px;
+    margin-bottom:18px;
+    font-weight:500;
+}
+
+input[type=submit]{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#0f4c81,#d90429);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.35s;
+    box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+
+input[type=submit]:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(0,0,0,.3);
+}
+
+@media(max-width:600px){
+
+    .leave-card{
+        width:100%;
+        padding:25px;
+    }
+
+    h2{
+        font-size:26px;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="leave-card">
+
+<div class="icon">
+📅
+</div>
+
+<h2>Leave Application</h2>
+
+<form th:action="@{/applyLeave}" th:object="${leave}" method="post">
+
+<input type="hidden" th:field="*{employee.id}">
+
+<label>From Date</label>
+<input type="date" th:field="*{fromDate}">
+<span th:if="${#fields.hasErrors('fromDate')}" th:errors="*{fromDate}"></span>
+
+<label>To Date</label>
+<input type="date" th:field="*{toDate}">
+<span th:if="${#fields.hasErrors('toDate')}" th:errors="*{toDate}"></span>
+
+<label>Reason</label>
+<textarea th:field="*{reason}"></textarea>
+<span th:if="${#fields.hasErrors('reason')}" th:errors="*{reason}"></span>
+
+<input type="submit" value="Apply Leave">
+
+</form>
+
+</div>
+
+</body>
+</html>
